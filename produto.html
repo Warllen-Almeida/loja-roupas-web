@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Produto - Great Works</title>
+  <link rel="shortcut icon" href="GW logo tamanhos/GW pequeno.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    /* ========================================= */
+    /* AJUSTE DO TAMANHO DA IMAGEM DO PRODUTO    */
+    /* ========================================= */
+    .produto-detalhes img {
+        max-width: 450px !important; /* Trava o tamanho máximo (diminuiu aqui) */
+        width: 100%;      /* No celular, ela se ajusta à tela */
+        height: auto;     /* Mantém a proporção correta */
+        border-radius: 10px; /* Borda arredondada suave */
+        object-fit: cover;
+        display: block;
+        margin: 0 auto; /* Centraliza a imagem se sobrar espaço */
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra leve para destaque */
+    }
+
+    /* No celular, tiramos a limitação para usar a tela toda */
+    @media (max-width: 768px) {
+        .produto-detalhes img {
+            max-width: 100% !important;
+        }
+    }
+  </style>
+
+</head>
+<body>
+
+<header id="main-header">
+  <a href="index.html" class="logo-container">
+    <img src="GW logo tamanhos/Great Works Preto.png" alt="Great Works" class="logo-img">
+  </a>
+
+  <nav class="nav-desktop">
+    <ul>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+      
+      <li><a href="personalizar.html" class="nav-link" style="color: red; font-weight: bold;">Crie a Sua</a></li>
+      
+      <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+      <li><a href="contato.html" class="nav-link">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-icons">
+    <div id="boasVindas" class="boas-vindas"></div> 
+    
+    <a href="login.html" class="icon-btn" title="Minha Conta">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+    
+    <button id="cartButton" class="icon-btn" title="Carrinho">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      <span id="cartCount" class="cart-count">0</span>
+    </button>
+
+    <button id="menu-toggle" class="hamburger-btn" aria-label="Abrir menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <h3>Seu Carrinho</h3>
+    <div id="cartContent"></div>
+    <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+    <button id="btnFinalizar" onclick="finalizarCompra()" style="background-color: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; margin-bottom: 10px; cursor: pointer; font-weight: bold;">
+      Finalizar no WhatsApp 📱
+    </button>
+    <button id="closeCart">Fechar</button>
+  </div>
+
+  <div id="notificacao" class="notificacao">Item adicionado ao carrinho!</div>
+
+  <main class="pagina-produto">
+    <div class="produto-detalhes">
+      <img id="produtoImagem" src="" alt="Produto" />
+      
+      <div class="info">
+        <h1 id="produtoNome">Nome do Produto</h1>
+        <p id="produtoPreco">R$ 0,00</p>
+        <p id="produtoDescricao">Estilo único, qualidade street. Escolha seu tamanho:</p>
+
+        <div class="tamanhos">
+          <button>P</button>
+          <button>M</button>
+          <button>G</button>
+          <button>GG</button>
+          <button>XG</button>
+        </div>
+
+        <div class="cores-container" style="margin-top: 20px;">
+          <p>Escolha a Cor:</p>
+          <div class="opcoes-cores" id="listaCores">
+            <button class="btn-cor" data-cor="Preto" style="background-color: #000000;" title="Preto"></button>
+            <button class="btn-cor" data-cor="Branco" style="background-color: #FFFFFF; border: 1px solid #ccc;" title="Branco"></button>
+            <button class="btn-cor" data-cor="Azul Marinho" style="background-color: #1a2433;" title="Azul Marinho"></button>
+            <button class="btn-cor" data-cor="Rosa Claro" style="background-color: #FFB6C1;" title="Rosa Claro"></button>
+            <button class="btn-cor" data-cor="Roxo" style="background-color: #800080;" title="Roxo"></button>
+            <button class="btn-cor" data-cor="Marrom" style="background-color: #8B4513;" title="Marrom"></button>
+            <button class="btn-cor" data-cor="Cinza Claro" style="background-color: #D3D3D3;" title="Cinza Claro"></button>
+            <button class="btn-cor" data-cor="Chumbo" style="background-color: #36454F;" title="Chumbo"></button>
+            <button class="btn-cor" data-cor="Verde Musgo" style="background-color: #556B2F;" title="Verde Musgo"></button>
+          </div>
+          <p id="corSelecionadaTexto" style="font-size: 0.9rem; color: #666; margin-top: 5px;">Nenhuma cor selecionada</p>
+        </div>
+
+        <a href="#" class="botao-compra" id="botaoComprar">Adicionar ao Carrinho</a>
+      </div>
+    </div>
+
+    <section class="descricao-completa">
+      <h2>Descrição completa</h2>
+      
+      <h3>Camiseta Basic Streetwear Great Works</h3>
+      <p>A Camiseta Basic Streetwear é a escolha perfeita para quem busca qualidade, conforto e um ótimo custo-benefício. Produzida em 100% algodão malha fio 30.1 penteado exclusivo, proporciona um toque macio e respirável.</p>
+      <p>Com modelagem streetwear, possui medidas mais amplas no comprimento, garantindo um caimento moderno e estiloso.</p>
+
+      <h3>Informações Técnicas</h3>
+      <ul>
+        <li><strong>Composição:</strong> 100% algodão fio 30.1 penteado</li>
+        <li><strong>Gramatura:</strong> 180 g/m²</li>
+        <li><strong>Gola:</strong> Anel de 2,7 cm, ribana canelada 2×1</li>
+        <li><strong>Reforço:</strong> Ombro a ombro</li>
+      </ul>
+
+      <h3>⚠️ Atenção</h3>
+      <ul>
+        <li>As fotos podem apresentar variações de cor.</li>
+        <li>Em produtos de algodão, pode ocorrer encolhimento de 3% a 5% após a lavagem.</li>
+      </ul>
+
+      <h3>Tabela de Medidas</h3>
+      <div style="overflow-x: auto;"> 
+        <table>
+          <thead>
+            <tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th><th>Manga</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>P</td><td>55 cm</td><td>73 cm</td><td>23 cm</td></tr>
+            <tr><td>M</td><td>57 cm</td><td>75 cm</td><td>24 cm</td></tr>
+            <tr><td>G</td><td>59 cm</td><td>77 cm</td><td>25 cm</td></tr>
+            <tr><td>GG</td><td>61 cm</td><td>79 cm</td><td>26 cm</td></tr>
+            <tr><td>XG</td><td>63 cm</td><td>81 cm</td><td>27 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Recomendações de Conservação</h3>
+      <ul>
+        <li>Lavar à mão ou em ciclo delicado.</li>
+        <li>Não usar alvejantes.</li>
+        <li>Secar à sombra.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer-zao">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Great Works</h3>
+        <p>A rua é o nosso palco. Moda streetwear autêntica para quem tem atitude. Vista a diferença.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="produtos.html">Coleção Completa</a></li>
+          <li><a href="sobre.html">Nossa História</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Siga a GW</h3>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+          <a href="https://tiktok.com" target="_blank">🎵 TikTok</a>
+          <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Pagamento</h3>
+        <p>Aceitamos Pix e Cartões</p>
+        <div class="pagamento-icons">
+          <span>💳</span> <span>💠</span> <span>📄</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Great Works Streetwear. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+      <button id="close-mobile-menu" class="close-btn">&times;</button>
+      <ul class="mobile-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        
+        <li><a href="personalizar.html" style="color: red !important; font-weight: bold;">Crie a Sua</a></li>
+        
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="login.html" class="highlight">Fazer Login / Criar Conta</a></li>
+      </ul>
+      <div class="social-mobile">
+        <p>Great Works Streetwear &copy;</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="script.js"></script>
+
+  <script>
+    // =================================================
+    // SCRIPT ESPECÍFICO DA PÁGINA DE PRODUTO
+    // =================================================
+    
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get('nome') || 'Produto Sem Nome';
+    const preco = params.get('preco') || 'R$ 0,00';
+    const imagem = params.get('imagem') || '';
+
+    document.getElementById('produtoNome').textContent = nome;
+    document.getElementById('produtoPreco').textContent = preco;
+    
+    const imgElement = document.getElementById('produtoImagem'); 
+    if (imgElement && imagem) {
+        imgElement.src = imagem;
+    }
+
+    const botoesTamanho = document.querySelectorAll('.tamanhos button');
+    botoesTamanho.forEach(btn => {
+      btn.addEventListener('click', function() {
+        botoesTamanho.forEach(b => b.classList.remove('selecionado'));
+        this.classList.add('selecionado');
+      });
+    });
+
+    const botoesCor = document.querySelectorAll('.btn-cor');
+    const textoCor = document.getElementById('corSelecionadaTexto');
+    botoesCor.forEach(btn => {
+      btn.addEventListener('click', function() {
+        botoesCor.forEach(b => b.classList.remove('selecionado'));
+        this.classList.add('selecionado');
+        textoCor.textContent = `Cor selecionada: ${this.getAttribute('data-cor')}`;
+      });
+    });
+
+    const botaoComprar = document.getElementById('botaoComprar');
+    botaoComprar.addEventListener('click', function (e) {
+      e.preventDefault(); 
+      
+      const tamanhoBtn = document.querySelector('.tamanhos button.selecionado');
+      if (!tamanhoBtn) { alert('Por favor, selecione um TAMANHO.'); return; }
+      
+      const corBtn = document.querySelector('.btn-cor.selecionado');
+      if (!corBtn) { alert('Por favor, selecione uma COR.'); return; }
+
+      const tamanho = tamanhoBtn.textContent;
+      const cor = corBtn.getAttribute('data-cor');
+      const nomeCompleto = `${nome} (Tam: ${tamanho}, Cor: ${cor})`;
+      const produtoId = `${nome}-${tamanho}-${cor}`;
+      
+      if (typeof adicionarAoCarrinho === 'function') {
+          adicionarAoCarrinho(produtoId, nomeCompleto, preco, imagem);
+      } else {
+          alert("Erro no script.js");
+      }
+    });
+  </script>
+
+</body>
+</html>

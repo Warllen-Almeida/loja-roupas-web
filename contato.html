@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Works</title>
+  <link rel="shortcut icon" href="GW logo tamanhos/GW pequeno.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+<header id="main-header">
+    <a href="index.html" class="logo-container">
+      <img src="GW logo tamanhos/Great Works Preto.png" alt="Great Works" class="logo-img">
+    </a>
+
+    <nav class="nav-desktop">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+        <li><a href="personalizar.html" class="nav-link" style="color: red; font-weight: bold;">Crie a Sua</a></li>
+        <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+        <li><a href="contato.html" class="nav-link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <div id="boasVindas" class="boas-vindas"></div> 
+      
+      <a href="login.html" class="icon-btn" title="Minha Conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </a>
+      
+      <button id="cartButton" class="icon-btn" title="Carrinho">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+
+      <button id="menu-toggle" class="hamburger-btn" aria-label="Abrir menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+<div id="cartSidebar" class="cart-sidebar">
+    <h3>Seu Carrinho</h3>
+    <div id="cartContent"></div>
+    <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+    <button id="btnFinalizar" onclick="finalizarCompra()" style="background-color: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; margin-bottom: 10px; cursor: pointer; font-weight: bold;">
+      Finalizar no WhatsApp 📱
+    </button>
+    <button id="closeCart">Fechar</button>
+</div>
+
+<main class="login-container"> 
+    <h1>Fale Conosco</h1>
+    
+    <div class="info-direta" style="text-align: center; margin-bottom: 30px; background: #f9f9f9; padding: 20px; border-radius: 10px;">
+        <p style="margin-bottom: 10px;">
+            <strong>📧 E-mail:</strong> <br>
+            <a href="mailto:warllenalmeidan@gmail.com" style="color: #333;">warllenalmeidan@gmail.com</a>
+        </p>
+        <p>
+            <strong>📱 WhatsApp:</strong> <br>
+            <a href="https://wa.me/5511910328149" target="_blank" style="color: #25D366; font-weight: bold;">(11) 91032-8149</a>
+        </p>
+    </div>
+
+    <p style="text-align: center; margin-bottom: 20px;">Ou envie uma mensagem pelo formulário abaixo:</p>
+    
+    <form class="login-form" action="https://formspree.io/f/xrbdyebv" method="POST">
+        
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+
+        <label for="email">E-mail para resposta:</label>
+        <input type="email" id="email" name="_replyto" required placeholder="seu@email.com">
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="5" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;" required placeholder="Escreva sua mensagem aqui..."></textarea>
+        
+        <button type="submit">Enviar Mensagem</button>
+    </form>
+</main>
+
+<footer class="footer-zao">
+  <div class="footer-container">
+    
+    <div class="footer-col">
+      <h3>Great Works</h3>
+      <p>A rua é o nosso palco. Moda streetwear autêntica para quem tem atitude. Vista a diferença.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Navegação</h3>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="produtos.html">Coleção Completa</a></li>
+        <li><a href="sobre.html">Nossa História</a></li>
+        <li><a href="contato.html">Fale Conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Siga a GW</h3>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+        <a href="https://tiktok.com" target="_blank">🎵 TikTok</a>
+        <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Pagamento</h3>
+      <p>Aceitamos Pix e Cartões</p>
+      <div class="pagamento-icons">
+        <span>💳</span> <span>💠</span> <span>📄</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Great Works Streetwear. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+      <button id="close-mobile-menu" class="close-btn">&times;</button>
+      <ul class="mobile-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        
+        <li><a href="personalizar.html" style="color: red !important; font-weight: bold;">Crie a Sua</a></li>
+        
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="login.html" class="highlight">Fazer Login / Criar Conta</a></li>
+      </ul>
+      <div class="social-mobile">
+        <p>Great Works Streetwear &copy;</p>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

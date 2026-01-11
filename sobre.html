@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre a Marca - Great Works</title>
+  <link rel="shortcut icon" href="GW logo tamanhos/GW pequeno.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+  <header id="main-header">
+  <a href="index.html" class="logo-container">
+    <img src="GW logo tamanhos/Great Works Preto.png" alt="Great Works" class="logo-img">
+  </a>
+
+  <nav class="nav-desktop">
+    <ul>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+      
+      <li><a href="personalizar.html" class="nav-link" style="color: red; font-weight: bold;">Crie a Sua</a></li>
+      
+      <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+      <li><a href="contato.html" class="nav-link">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-icons">
+    <div id="boasVindas" class="boas-vindas"></div> 
+    
+    <a href="login.html" class="icon-btn" title="Minha Conta">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+    
+    <button id="cartButton" class="icon-btn" title="Carrinho">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      <span id="cartCount" class="cart-count">0</span>
+    </button>
+
+    <button id="menu-toggle" class="hamburger-btn" aria-label="Abrir menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <h3>Seu Carrinho</h3>
+    <div id="cartContent"></div>
+    <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+    <button id="btnFinalizar" onclick="finalizarCompra()" style="background-color: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; margin-bottom: 10px; cursor: pointer; font-weight: bold;">
+      Finalizar no WhatsApp 📱
+    </button>
+    <button id="closeCart">Fechar</button>
+  </div>
+
+  <main>
+
+    <section class="sobre-container">
+      <div class="sobre-texto" data-aos="fade-right">
+        <h1>Mais que uma marca,<br>Um Movimento.</h1>
+        <p>A <strong>Great Works</strong> nasceu nas ruas, inspirada pela cultura urbana e pela necessidade de expressar atitude através do vestuário.</p>
+        <br>
+        <p>Não vendemos apenas camisas de algodão. Vendemos confiança. Nossas peças são desenhadas para quem corre atrás do seu, para quem valoriza o conforto sem perder o estilo.</p>
+        <br>
+        <p>Do corte do tecido à estampa final, cada detalhe é pensado para durar e impactar.</p>
+      </div>
+      <div class="sobre-img" data-aos="fade-left">
+        <img src="camisas GW/GW vibes.jpg" alt="Estilo Great Works"> 
+      </div>
+    </section>
+
+    <section class="valores-section">
+      <h2 data-aos="fade-up">Por que Great Works?</h2>
+      <div class="valores-grid">
+        
+        <div class="valor-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="valor-icone">💎</div>
+          <h3>Qualidade Premium</h3>
+          <p>Algodão 30.1 Penteado. Toque macio, não desbota e não encolhe.</p>
+        </div>
+
+        <div class="valor-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="valor-icone">🎨</div>
+          <h3>Design Exclusivo</h3>
+          <p>Estampas criadas por artistas que vivem a cultura street.</p>
+        </div>
+
+        <div class="valor-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="valor-icone">🚀</div>
+          <h3>Envio Rápido</h3>
+          <p>Da nossa loja direto para o seu guarda-roupa, sem enrolação.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="galeria-vibe">
+      <h2 style="margin-bottom: 10px;">Lifestyle GW</h2>
+      <p style="margin-bottom: 30px; color: #666;">Siga o estilo de quem usa.</p>
+      
+      <div class="mosaico" data-aos="fade-up">
+        <img src="camisas GW/GW mustang.jpg" alt="Foto 1">
+        <img src="camisas GW/GW pink cat.jpg" alt="Foto 2">
+        <img src="camisas GW/GW treino.jpg" alt="Foto 3">
+        <img src="camisas GW/GW xadrez.jpg" alt="Foto 4">
+      </div>
+    </section>
+
+    <section class="timeline" data-aos="fade-up" style="text-align: center; padding: 50px 20px;">
+      <h2>Nossa Caminhada</h2>
+      <ul style="list-style: none; padding: 0; margin-top: 20px; display: inline-block; text-align: left;">
+        <li style="margin-bottom: 15px; border-left: 3px solid #000; padding-left: 15px;">
+          <strong style="font-size: 1.2rem;">2024</strong> <br> O início de tudo. Lançamento da primeira coleção "Originals".
+        </li>
+        <li style="margin-bottom: 15px; border-left: 3px solid #ccc; padding-left: 15px;">
+          <strong style="font-size: 1.2rem;">2025</strong> <br> Expansão nacional e novo site no ar.
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer-zao">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <h3>Great Works</h3>
+        <p>A rua é o nosso palco. Moda streetwear autêntica para quem tem atitude. Vista a diferença.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="produtos.html">Coleção Completa</a></li>
+          <li><a href="sobre.html">Nossa História</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Siga a GW</h3>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+          <a href="https://tiktok.com" target="_blank">🎵 TikTok</a>
+          <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Pagamento</h3>
+        <p>Aceitamos Pix e Cartões</p>
+        <div class="pagamento-icons">
+          <span>💳</span> <span>💠</span> <span>📄</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Great Works Streetwear. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+      <button id="close-mobile-menu" class="close-btn">&times;</button>
+      <ul class="mobile-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        
+        <li><a href="personalizar.html" style="color: red !important; font-weight: bold;">Crie a Sua</a></li>
+        
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="login.html" class="highlight">Fazer Login / Criar Conta</a></li>
+      </ul>
+      <div class="social-mobile">
+        <p>Great Works Streetwear &copy;</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="script.js"></script>
+
+</body>
+</html>

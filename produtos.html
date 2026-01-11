@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camisas - Great Works</title>
+  <link rel="shortcut icon" href="GW logo tamanhos/GW pequeno.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header id="main-header">
+  <a href="index.html" class="logo-container">
+    <img src="GW logo tamanhos/Great Works Preto.png" alt="Great Works" class="logo-img">
+  </a>
+
+  <nav class="nav-desktop">
+    <ul>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+      
+      <li><a href="personalizar.html" class="nav-link" style="color: red; font-weight: bold;">Crie a Sua</a></li>
+      
+      <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+      <li><a href="contato.html" class="nav-link">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-icons">
+    <div id="boasVindas" class="boas-vindas"></div> 
+    
+    <a href="login.html" class="icon-btn" title="Minha Conta">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+    
+    <button id="cartButton" class="icon-btn" title="Carrinho">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      <span id="cartCount" class="cart-count">0</span>
+    </button>
+
+    <button id="menu-toggle" class="hamburger-btn" aria-label="Abrir menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+  <div id="notificacao" class="notificacao">Item adicionado ao carrinho!</div>
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <h3>Seu Carrinho</h3>
+    <div id="cartContent"></div>
+    <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+    
+    <button id="btnFinalizar" onclick="finalizarCompra()" style="background-color: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; margin-bottom: 10px; cursor: pointer; font-weight: bold;">
+      Finalizar no WhatsApp 📱
+    </button>
+    <button id="closeCart">Fechar</button>
+  </div>
+
+
+  <main class="produtos">
+     <h2 style="text-align: center; margin-top: 40px; margin-bottom: 5px;">GREAT WORKS</h2>
+    <h2 style="text-align: center; margin-top: 40px; margin-bottom: 20px;">Coleção Completa</h2>
+
+    <div class="search-container" style="text-align: center; margin-bottom: 40px;">
+      <input type="text" id="barraPesquisa" placeholder="🔍 Qual camisa você procura?" 
+             style="padding: 12px; width: 90%; max-width: 400px; border: 1px solid #ccc; border-radius: 25px; outline: none; font-size: 1rem;">
+    </div>
+
+    <div class="grid-produtos">
+
+      <div class="produto">
+        <img src="camisas GW/GW mustang.jpg" alt="GW Mustang" />
+        <h3>GW Mustang</h3>
+        <p>
+          <span class="preco-antigo">R$ 129,90</span>
+          <span class="preco-novo">R$ 99,90</span>
+        </p>
+        <a class="botao-compra" href="produto.html?nome=GW%20Mustang&preco=R$%2099,90&imagem=camisas%20GW/GW%20mustang.jpg">Ver Produto</a>
+      </div>
+
+      <div class="produto">
+        <img src="camisas GW/GW pink cat.jpg" alt="GW Pink Cat" />
+        <h3>GW Pink Cat</h3>
+        <p>
+          <span class="preco-antigo">R$ 119,90</span>
+          <span class="preco-novo">R$ 89,90</span>
+        </p>
+        <a class="botao-compra" href="produto.html?nome=GW%20Pink%20Cat&preco=R$%2089,90&imagem=camisas%20GW/GW%20pink%20cat.jpg">Ver Produto</a>
+      </div>
+
+      <div class="produto">
+        <img src="camisas GW/GW adventure.jpg" alt="GW adventure">
+        <h3>GW Adventure</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20adventure&preco=R$%2099,90&imagem=camisas%20GW/GW%20adventure.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW afro.jpg" alt="GW afro">
+        <h3>GW Afro</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20afro&preco=R$%2099,90&imagem=camisas%20GW/GW%20afro.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW borboleta.jpg" alt="GW borboleta">
+        <h3>GW Borboleta</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20borboleta&preco=R$%2099,90&imagem=camisas%20GW/GW%20borboleta.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW bunny.jpg" alt="GW bunny">
+        <h3>GW Bunny</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20bunny&preco=R$%2099,90&imagem=camisas%20GW/GW%20bunny.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW cactus.jpg" alt="GW cactus">
+        <h3>GW Cactus</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20cactus&preco=R$%2099,90&imagem=camisas%20GW/GW%20cactus.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW coringa.jpg" alt="GW coringa">
+        <h3>GW Coringa</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20coringa&preco=R$%2099,90&imagem=camisas%20GW/GW%20coringa.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW dragão.jpg" alt="GW dragão">
+        <h3>GW Dragão</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20dragão&preco=R$%2099,90&imagem=camisas%20GW/GW%20dragão.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW floral.jpg" alt="GW floral">
+        <h3>GW Floral</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20floral&preco=R$%2099,90&imagem=camisas%20GW/GW%20floral.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW frente great works preto.jpg" alt="GW frente great works preto">
+        <h3>GW Frente Preto</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20frente%20great%20works%20preto&preco=R$%2099,90&imagem=camisas%20GW/GW%20frente%20great%20works%20preto.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW frente great works.jpg" alt="GW frente great works">
+        <h3>GW Frente Branco</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20frente%20great%20works&preco=R$%2099,90&imagem=camisas%20GW/GW%20frente%20great%20works.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW great works style.jpg" alt="GW great works style">
+        <h3>GW Great Works Style</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20great%20works%20style&preco=R$%2099,90&imagem=camisas%20GW/GW%20great%20works%20style.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW great works.jpg" alt="GW great works">
+        <h3>GW Great Works</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20great%20works&preco=R$%2099,90&imagem=camisas%20GW/GW%20great%20works.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW happiness.jpg" alt="GW happiness">
+        <h3>GW Happiness</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20happiness&preco=R$%2099,90&imagem=camisas%20GW/GW%20happiness.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW i love yoou.jpg" alt="GW i love yoou">
+        <h3>GW I Love You</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20i%20love%20yoou&preco=R$%2099,90&imagem=camisas%20GW/GW%20i%20love%20yoou.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW inspiração branca.jpg" alt="GW inspiração branca">
+        <h3>GW Inspiração Branca</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20inspiração%20branca&preco=R$%2099,90&imagem=camisas%20GW/GW%20inspiração%20branca.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW inspiração preta.jpg" alt="GW inspiração preta">
+        <h3>GW Inspiração Preta</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20inspiração%20preta&preco=R$%2099,90&imagem=camisas%20GW/GW%20inspiração%20preta.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW leprechaun branca.jpg" alt="GW leprechaun branca">
+        <h3>GW Leprechaun Branca</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20leprechaun%20branca&preco=R$%2099,90&imagem=camisas%20GW/GW%20leprechaun%20branca.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW leprechaun chumbo.jpg" alt="GW leprechaun chumbo">
+        <h3>GW Leprechaun Chumbo</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20leprechaun%20chumbo&preco=R$%2099,90&imagem=camisas%20GW/GW%20leprechaun%20chumbo.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW leprechaun verde musgo.jpg" alt="GW leprechaun verde musgo">
+        <h3>GW Leprechaun Verde</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20leprechaun%20verde%20musgo&preco=R$%2099,90&imagem=camisas%20GW/GW%20leprechaun%20verde%20musgo.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW medusa.jpg" alt="GW medusa">
+        <h3>GW Medusa</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20medusa&preco=R$%2099,90&imagem=camisas%20GW/GW%20medusa.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW moeda branco.jpg" alt="GW moeda branco">
+        <h3>GW Moeda Branco</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20moeda%20branco&preco=R$%2099,90&imagem=camisas%20GW/GW%20moeda%20branco.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW moeda verde musgo.jpg" alt="GW moeda verde musgo">
+        <h3>GW Moeda Verde</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20moeda%20verde%20musgo&preco=R$%2099,90&imagem=camisas%20GW/GW%20moeda%20verde%20musgo.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW monkey.jpg" alt="GW monkey">
+        <h3>GW Monkey</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20monkey&preco=R$%2099,90&imagem=camisas%20GW/GW%20monkey.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW montain branco.jpg" alt="GW montain branco">
+        <h3>GW Mountain Branco</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20montain%20branco&preco=R$%2099,90&imagem=camisas%20GW/GW%20montain%20branco.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW montain preto.jpg" alt="GW montain preto">
+        <h3>GW Mountain Preto</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20montain%20preto&preco=R$%2099,90&imagem=camisas%20GW/GW%20montain%20preto.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW ninja.jpg" alt="GW ninja">
+        <h3>GW Ninja</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20ninja&preco=R$%2099,90&imagem=camisas%20GW/GW%20ninja.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW passion flame.jpg" alt="GW passion flame">
+        <h3>GW Passion Flame</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20passion%20flame&preco=R$%2099,90&imagem=camisas%20GW/GW%20passion%20flame.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW pink cat (2).jpg" alt="GW pink cat (2)">
+        <h3>GW Pink Cat 2</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20pink%20cat%20(2)&preco=R$%2099,90&imagem=camisas%20GW/GW%20pink%20cat%20(2).jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW pitbull.jpg" alt="GW pitbull">
+        <h3>GW Pitbull</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20pitbull&preco=R$%2099,90&imagem=camisas%20GW/GW%20pitbull.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW pixe.jpg" alt="GW pixe">
+        <h3>GW Pixe</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20pixe&preco=R$%2099,90&imagem=camisas%20GW/GW%20pixe.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW rabbit.jpg" alt="GW rabbit">
+        <h3>GW Rabbit</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20rabbit&preco=R$%2099,90&imagem=camisas%20GW/GW%20rabbit.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW rosa e azul.jpg" alt="GW rosa e azul">
+        <h3>GW Rosa e Azul</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20rosa%20e%20azul&preco=R$%2099,90&imagem=camisas%20GW/GW%20rosa%20e%20azul.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW samurai azul escuro.jpg" alt="GW samurai azul escuro">
+        <h3>GW Samurai Azul</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20samurai%20azul%20escuro&preco=R$%2099,90&imagem=camisas%20GW/GW%20samurai%20azul%20escuro.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW samurai.jpg" alt="GW samurai">
+        <h3>GW Samurai</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20samurai&preco=R$%2099,90&imagem=camisas%20GW/GW%20samurai.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW surf.jpg" alt="GW surf">
+        <h3>GW Surf</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20surf&preco=R$%2099,90&imagem=camisas%20GW/GW%20surf.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW sword branca.jpg" alt="GW sword branca">
+        <h3>GW Sword Branca</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20sword%20branca&preco=R$%2099,90&imagem=camisas%20GW/GW%20sword%20branca.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW sword cinza escuro.jpg" alt="GW sword cinza escuro">
+        <h3>GW Sword Cinza</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20sword%20cinza%20escuro&preco=R$%2099,90&imagem=camisas%20GW/GW%20sword%20cinza%20escuro.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW sword roxo.jpg" alt="GW sword roxo">
+        <h3>GW Sword Roxo</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20sword%20roxo&preco=R$%2099,90&imagem=camisas%20GW/GW%20sword%20roxo.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW treino.jpg" alt="GW treino">
+        <h3>GW Treino</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20treino&preco=R$%2099,90&imagem=camisas%20GW/GW%20treino.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW vibes.jpg" alt="GW vibes">
+        <h3>GW Vibes</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20vibes&preco=R$%2099,90&imagem=camisas%20GW/GW%20vibes.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW xadrez.jpg" alt="GW xadrez">
+        <h3>GW Xadrez</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20xadrez&preco=R$%2099,90&imagem=camisas%20GW/GW%20xadrez.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW yeshua.jpg" alt="GW yeshua">
+        <h3>GW Yeshua</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20yeshua&preco=R$%2099,90&imagem=camisas%20GW/GW%20yeshua.jpg">Ver Produto</a>
+      </div>
+    
+      <div class="produto">
+        <img src="camisas GW/GW zeus.jpg" alt="GW zeus">
+        <h3>GW Zeus</h3>
+        <p>R$ 99,90</p>
+        <a class="botao-compra" href="produto.html?nome=GW%20zeus&preco=R$%2099,90&imagem=camisas%20GW/GW%20zeus.jpg">Ver Produto</a>
+      </div>
+    
+    </div>
+  </main>
+
+  <footer class="footer-zao">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <h3>Great Works</h3>
+        <p>A rua é o nosso palco. Moda streetwear autêntica para quem tem atitude. Vista a diferença.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="produtos.html">Coleção Completa</a></li>
+          <li><a href="sobre.html">Nossa História</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Siga a GW</h3>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+          <a href="https://tiktok.com" target="_blank">🎵 TikTok</a>
+          <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Pagamento</h3>
+        <p>Aceitamos Pix e Cartões</p>
+        <div class="pagamento-icons">
+          <span>💳</span> <span>💠</span> <span>📄</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Great Works Streetwear. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+      <button id="close-mobile-menu" class="close-btn">&times;</button>
+      <ul class="mobile-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        
+        <li><a href="personalizar.html" style="color: red !important; font-weight: bold;">Crie a Sua</a></li>
+        
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="login.html" class="highlight">Fazer Login / Criar Conta</a></li>
+      </ul>
+      <div class="social-mobile">
+        <p>Great Works Streetwear &copy;</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Studio - Great Works</title>
+    <link rel="shortcut icon" href="GW logo tamanhos/GW pequeno.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilo Exclusivo desta página */
+        .custom-page {
+            padding: 120px 20px 50px;
+            min-height: 85vh;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .studio-container {
+            background: #fff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .studio-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+        }
+
+        .studio-header h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .studio-header p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .studio-step {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .studio-step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .studio-step h3 span {
+            background: #000;
+            color: #fff;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .centralizar-opcoes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .upload-info-box {
+            background: #e8f5e9;
+            border: 2px dashed #25D366;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .btn-whatsapp-custom {
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            padding: 18px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp-custom:hover {
+            background-color: #25D366;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        @media (max-width: 500px) {
+            .studio-container { padding: 25px; }
+            .studio-header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+  <header id="main-header">
+    <a href="index.html" class="logo-container">
+      <img src="GW logo tamanhos/Great Works Preto.png" alt="Great Works" class="logo-img">
+    </a>
+    <nav class="nav-desktop">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+        <li><a href="personalizar.html" class="nav-link active" style="color: red; font-weight: bold;">Crie a Sua</a></li>
+        <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+        <li><a href="contato.html" class="nav-link">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="header-icons">
+      <div id="boasVindas" class="boas-vindas"></div> 
+      <a href="login.html" class="icon-btn" title="Minha Conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </a>
+      <button id="cartButton" class="icon-btn" title="Carrinho">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+      <button id="menu-toggle" class="hamburger-btn">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <h3>Seu Carrinho</h3>
+    <div id="cartContent"></div>
+    <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+    <button id="btnFinalizar" onclick="finalizarCompra()" style="background-color: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; margin-bottom: 10px; cursor: pointer; font-weight: bold;">Finalizar no WhatsApp 📱</button>
+    <button id="closeCart">Fechar</button>
+  </div>
+
+  <main class="custom-page">
+    
+    <div class="studio-container">
+        <div class="studio-header">
+            <h1>Great Works Custom Studio</h1>
+            <p>Sua ideia, nossa qualidade. Crie sua peça exclusiva.</p>
+        </div>
+
+        <div class="studio-step">
+            <h3><span>1</span> Seu Nome</h3>
+            <input type="text" id="clienteNome" placeholder="Digite seu nome aqui..." style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; background: #f9f9f9;">
+        </div>
+
+        <div class="studio-step">
+            <h3><span>2</span> Escolha a Cor</h3>
+            <div class="opcoes-cores centralizar-opcoes" id="listaCoresCustom">
+                <button class="btn-cor selecionado" data-cor="Branco" style="background-color: #FFFFFF; border: 1px solid #ccc;" title="Branco"></button>
+                <button class="btn-cor" data-cor="Preto" style="background-color: #000000;" title="Preto"></button>
+                <button class="btn-cor" data-cor="Off-White" style="background-color: #f0f0f0;" title="Off-White"></button>
+                <button class="btn-cor" data-cor="Azul Marinho" style="background-color: #1a2433;" title="Azul Marinho"></button>
+                <button class="btn-cor" data-cor="Rosa Claro" style="background-color: #FFB6C1;" title="Rosa Claro"></button>
+                <button class="btn-cor" data-cor="Roxo" style="background-color: #800080;" title="Roxo"></button>
+                <button class="btn-cor" data-cor="Marrom" style="background-color: #8B4513;" title="Marrom"></button>
+                <button class="btn-cor" data-cor="Cinza Claro" style="background-color: #D3D3D3;" title="Cinza Claro"></button>
+                <button class="btn-cor" data-cor="Chumbo" style="background-color: #36454F;" title="Chumbo"></button>
+                <button class="btn-cor" data-cor="Verde Musgo" style="background-color: #556B2F;" title="Verde Musgo"></button>
+            </div>
+            <p id="textoCorCustom" style="margin-top: 10px; font-size: 0.9rem; text-align: center; color: #555;">Cor selecionada: Branco</p>
+        </div>
+
+        <div class="studio-step">
+            <h3><span>3</span> Escolha o Tamanho</h3>
+            <div class="tamanhos centralizar-opcoes" id="listaTamanhosCustom">
+                <button>P</button>
+                <button class="selecionado">M</button>
+                <button>G</button>
+                <button>GG</button>
+                <button>XG</button>
+            </div>
+        </div>
+
+        <div class="upload-info-box">
+            <h4 style="margin-bottom: 10px;">📸 Envio da Arte</h4>
+            <p style="font-size: 0.9rem; color: #333;">
+                Para garantir a qualidade máxima da estampa, você enviará a imagem original diretamente na nossa conversa do WhatsApp.
+            </p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p style="font-size: 2rem; font-weight: 900; margin-bottom: 15px;">R$ 119,90</p>
+            
+            <button id="btnZapPersonalizado" class="btn-whatsapp-custom">
+                Encomendar e Enviar Foto <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22L11 13L2 9L22 2Z"></path></svg>
+            </button>
+        </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer-zao">
+    <div class="footer-container">
+        <div class="footer-col"><h3>Great Works</h3><p>Vista a diferença.</p></div>
+        <div class="footer-col">
+            <h3>Navegação</h3>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="personalizar.html">Crie a Sua</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 Great Works.</p></div>
+  </footer>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+      <button id="close-mobile-menu" class="close-btn">&times;</button>
+      <ul class="mobile-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        
+        <li><a href="personalizar.html" style="color: red !important; font-weight: bold;">Crie a Sua</a></li>
+        
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="login.html" class="highlight">Fazer Login / Criar Conta</a></li>
+      </ul>
+      <div class="social-mobile">
+        <p>Great Works Streetwear &copy;</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+  <script>
+    // --- LÓGICA DA PÁGINA PERSONALIZAR ---
+    
+    // 1. Cores
+    const botoesCor = document.querySelectorAll('#listaCoresCustom .btn-cor');
+    const textoCor = document.getElementById('textoCorCustom');
+    
+    botoesCor.forEach(btn => {
+        btn.addEventListener('click', () => {
+            botoesCor.forEach(b => b.classList.remove('selecionado'));
+            btn.classList.add('selecionado');
+            
+            // Agora vai funcionar porque adicionei o atributo data-cor no HTML
+            const cor = btn.getAttribute('data-cor');
+            textoCor.textContent = 'Cor selecionada: ' + cor;
+        });
+    });
+
+    // 2. Tamanhos
+    const botoesTamanho = document.querySelectorAll('#listaTamanhosCustom button');
+    
+    botoesTamanho.forEach(btn => {
+        btn.addEventListener('click', () => {
+            botoesTamanho.forEach(b => b.classList.remove('selecionado'));
+            btn.classList.add('selecionado');
+        });
+    });
+
+    // 3. Botão Encomendar
+    const btnZap = document.getElementById('btnZapPersonalizado');
+    
+    btnZap.addEventListener('click', () => {
+        const nome = document.getElementById('clienteNome').value || "Cliente";
+        
+        // Verifica se tem cor selecionada
+        const corBtn = document.querySelector('#listaCoresCustom .btn-cor.selecionado');
+        const cor = corBtn ? corBtn.getAttribute('data-cor') : 'Branco';
+
+        const tamanho = document.querySelector('#listaTamanhosCustom button.selecionado').textContent;
+
+        const msg = `Olá Great Works! Meu nome é *${nome}*.%0A%0A` +
+                    `Quero encomendar uma *CAMISA PERSONALIZADA*:%0A` +
+                    `🎨 Cor: ${cor}%0A` +
+                    `📏 Tamanho: ${tamanho}%0A` +
+                    `💰 Valor: R$ 119,90%0A%0A` +
+                    `📎 *Vou enviar a foto da estampa agora!* 👇`;
+
+        const telefone = "5511910328149"; 
+        window.open(`https://wa.me/${telefone}?text=${msg}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>
